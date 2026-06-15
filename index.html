@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Amisha & Ayush</title>
+    <meta name="description" content="You are cordially invited to celebrate the wedding of Amisha & Ayush. Explore the events, schedule, location, and RSVP details.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Falling Petals Canvas Background (Universal overlay) -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="Ishq Hai 🤍- Mismatched S3  Flute Cover - Arghya Mondal.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Floating Audio Control -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <div class="music-bars">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- 1. Envelope Landing Screen -->
+    <div id="landing-overlay" class="landing-overlay">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-card">
+                    <div class="card-inner">
+                        <span class="card-title">Wedding Invitation</span>
+                        <div class="divider"><i class="fas fa-heart"></i></div>
+                        <span class="card-names">Amisha & Ayush</span>
+                        <span class="card-tap">Tap to Unveil</span>
+                    </div>
+                </div>
+                <div class="envelope-pocket"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-top"></div>
+                <div class="wax-seal" id="wax-seal">
+                    <div class="seal-inner">
+                        <span>A & A</span>
+                    </div>
+                </div>
+            </div>
+            <div class="envelope-guide">
+                <p class="guide-text">You've Received an Invitation</p>
+                <p class="sub-guide-text">Tap the wax seal to open</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Scratch Card Reveal Overlay (Appears after envelope opens) -->
+    <div id="scratch-overlay" class="scratch-overlay hidden">
+        <div class="scratch-card-container">
+            <div class="scratch-card-box">
+                <!-- Underneath content (what is revealed) -->
+                <div class="scratch-revealed-content">
+                    <div class="reveal-inner">
+                        <p class="reveal-subtitle">You Unveiled The Secret</p>
+                        <h2 class="reveal-title">Save The Date</h2>
+                        <p class="reveal-names">Amisha & Ayush</p>
+                        <p class="reveal-date">June 21st - 23rd, 2026</p>
+                        <button id="enter-site-btn" class="enter-btn">Enter Celebration Website</button>
+                    </div>
+                </div>
+                <!-- Canvas drawing the metallic silver/gold coating -->
+                <canvas id="scratch-canvas" width="340" height="420"></canvas>
+            </div>
+            <div class="scratch-instructions">
+                <i class="fas fa-hand-pointer scratch-icon"></i>
+                <p>Scratch the card to reveal your invitation details!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Main Scrollable Website -->
+    <div id="main-content" class="invitation-container hidden-op">
+        
+        <!-- Hero Section -->
+        <header id="hero" class="hero-section">
+            <div class="hero-bg" style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url('wedding_location_butterflies.jpg');"></div>
+            <div class="hero-content">
+                <span class="calligraphy-symbol fade-in-scroll">ੴ</span>
+                <span class="hero-pretitle fade-in-scroll">Save the Date</span>
+                <h1 class="hero-title fade-in-scroll">Amisha & Ayush</h1>
+                <p class="hero-subtitle fade-in-scroll">Are getting married!</p>
+                
+                <div class="date-tag fade-in-scroll">
+                    <span>21st - 23rd June 2026</span>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="countdown-container fade-in-scroll" id="countdown">
+                    <div class="time-block">
+                        <span id="days" class="time-num">00</span>
+                        <span class="time-label">Days</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="hours" class="time-num">00</span>
+                        <span class="time-label">Hours</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="minutes" class="time-num">00</span>
+                        <span class="time-label">Mins</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="seconds" class="time-num">00</span>
+                        <span class="time-label">Secs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down">
+                <span class="scroll-text">Scroll to Explore</span>
+                <i class="fas fa-chevron-down scroll-arrow"></i>
+            </div>
+        </header>
+
+        <!-- Wedding Invitation Detail Section -->
+        <section id="details" class="details-section">
+            <div class="details-card fade-in-scroll">
+                <div class="card-ornament top-ornament"></div>
+                <div class="traditional-invitation">
+                    <p class="mantra">|| SHREE GANESHAYA NAMAH ||</p>
+                    <p class="blessing">By the grace of God and blessings of our elders,</p>
+                    <p class="invitation-text">We solicit your gracious presence on the auspicious occasion of the wedding celebration of our beloved daughter/son</p>
+                    
+                    <div class="couple-details">
+                        <div class="bride">
+                            <h2 class="cursive-name">Amisha</h2>
+                            <p class="parents">Daughter of Mr. Naresh Chhablani</p>
+                        </div>
+                        
+                        <div class="with-connector">
+                            <span class="with-text">with</span>
+                            <div class="with-line"></div>
+                        </div>
+                        
+                        <div class="groom">
+                            <h2 class="cursive-name">Ayush</h2>
+                            <p class="parents">Son of Mr. Rajesh Wadhwani</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-ornament bottom-ornament"></div>
+            </div>
+        </section>
+
+        <!-- Events Schedule Section -->
+        <section id="schedule" class="schedule-section">
+            <div class="section-header fade-in-scroll">
+                <h2 class="section-title">Events Schedule</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="events-grid">
+                <!-- Event 1: Sukhmani Sahib Path -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('WhatsApp Image 2026-06-14 at 8.42.08 AM.jpeg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Spiritual Recitation</span>
+                        <h3 class="event-name">Sukhmani Sahib Path</h3>
+                        <p class="event-desc">Recitation of the sacred Sukhmani Sahib Path to invoke peace, harmony, and divine blessings for the couple's new journey.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Thursday, June 18, 2026</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> At Residence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2: Behrana Sahib -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('WhatsApp Image 2026-06-14 at 3.32.08 AM.jpeg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Satsang & Blessings</span>
+                        <h3 class="event-name">Behrana Sahib</h3>
+                        <p class="event-desc">A spiritual and auspicious start to our wedding celebrations filled with devotion and prayers.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Sunday, June 21, 2026</div>
+                            <div class="meta-item"><i class="far fa-clock"></i> 05:00 PM onwards</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> At Residence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3: Saath -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('hanging_umbrellas.jpg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Pre-Wedding Ritual</span>
+                        <h3 class="event-name">Saath Ceremony</h3>
+                        <p class="event-desc">Traditional and close family ritual representing our Sindhi culture and family bonds.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Monday, June 22, 2026</div>
+                            <div class="meta-item"><i class="far fa-clock"></i> 01:00 PM onwards</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Sindhu Bhavan, Mohan Nagar, Chhindwara</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 4: Mata ki Chowki -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('mata_ki_chowki.jpg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Divine Blessings</span>
+                        <h3 class="event-name">Mata ki Chowki</h3>
+                        <p class="event-desc">Devotional songs and prayers to seek the divine blessings of Goddess Durga for the couple's future.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Monday, June 22, 2026</div>
+                            <div class="meta-item"><i class="far fa-clock"></i> 08:00 PM onwards</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Sindhu Bhavan, Mohan Nagar, Chhindwara</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 5: Wedding Ceremony -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('ref_image.jpg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Holy Matrimony</span>
+                        <h3 class="event-name">Wedding Ceremony</h3>
+                        <p class="event-desc">The sacred wedding vows and pheras that bind us in an eternal bond of love and companionship.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Tuesday, June 23, 2026</div>
+                            <div class="meta-item"><i class="far fa-clock"></i> 03:00 PM onwards</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Yashdhan International, Chhindwara M.P.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 6: Sufi Night -->
+                <div class="event-card fade-in-scroll" style="--bg-url: url('sufi_night.jpg');">
+                    <div class="card-overlay"></div>
+                    <div class="event-card-content">
+                        <span class="event-tag">Musical Celebration</span>
+                        <h3 class="event-name">SUFI NIGHT</h3>
+                        <p class="event-desc">An evening of mesmerizing Sufi music, melodies, and celebration to rejoice our union.</p>
+                        <div class="event-meta">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> Tuesday, June 23, 2026</div>
+                            <div class="meta-item"><i class="far fa-clock"></i> From 09:00 PM onwards</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Yashdhan International, Chhindwara M.P.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Families Section -->
+        <section id="families" class="families-section">
+            <div class="families-card fade-in-scroll">
+                <span class="family-pretitle">Awaiting Your Noble Presence</span>
+                <h2 class="family-title">With Love, The Families</h2>
+                <div class="families-split">
+                    <div class="family-column">
+                        <h3 class="family-name">Chhablani Family</h3>
+                        <p class="family-members">Naresh Chhablani & Family</p>
+                    </div>
+                    <div class="family-divider"></div>
+                    <div class="family-column">
+                        <h3 class="family-name">Wadhwani Family</h3>
+                        <p class="family-members">Rajesh Wadhwani & Family</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map & Directions Section -->
+        <section id="venue" class="venue-section">
+            <div class="section-header fade-in-scroll">
+                <h2 class="section-title">Where We Celebrate</h2>
+                <div class="header-line"></div>
+                <p class="venue-name">Yashdhan International</p>
+                <p class="venue-address">Mohan Nagar, Chhindwara, Madhya Pradesh 480001</p>
+            </div>
+
+            <!-- Map Container -->
+            <div class="map-card fade-in-scroll">
+                <div class="map-wrapper">
+                    <!-- Embedded Google Map pointing to Chhindwara context -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.4735234293963!2d78.9377484!3d22.0628205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c3de31c777777%3A0x884c7e6eb8c7a87!2sYashdhan%20International!5e0!3m2!1sen!2sin!4v1718300000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Yashdhan International Google Map Location">
+                    </iframe>
+                </div>
+                <div class="map-action">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Yashdhan+International+Chhindwara+Madhya+Pradesh" target="_blank" class="directions-btn">
+                        <i class="fas fa-route"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Couple Photo Reveal Section -->
+        <section id="photo-reveal" class="photo-reveal-section">
+            <div class="section-header fade-in-scroll">
+                <h2 class="section-title">A Glimpse of Us</h2>
+                <div class="header-line"></div>
+            </div>
+            
+            <div class="reveal-container fade-in-scroll">
+                <div class="reveal-box-wrapper">
+                    <!-- Minimized Card -->
+                    <div class="reveal-card" id="couple-photo-card">
+                        <div class="reveal-card-inner">
+                            <div class="card-cover">
+                                <div class="cover-content">
+                                    <div class="heart-icon-wrapper">
+                                        <i class="fas fa-heart pulsing-heart"></i>
+                                    </div>
+                                    <h3>Our Precious Memory</h3>
+                                    <p>Tap to Unveil</p>
+                                </div>
+                            </div>
+                            <div class="card-image-holder">
+                                <img src="AMISHA AYUSH.jpeg" alt="Amisha & Ayush" class="revealed-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fullscreen Maximized Reveal Modal -->
+        <div id="photo-modal" class="photo-modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content-wrapper">
+                <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Reveal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-card">
+                    <div class="modal-img-container">
+                        <img src="AMISHA AYUSH.jpeg" alt="Amisha & Ayush Maximized" class="modal-img">
+                    </div>
+                    <div class="modal-caption">
+                        <span class="caption-names">Amisha & Ayush</span>
+                        <p class="caption-text">With love, forever and always</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Canvas specifically for the party popper/confetti popups inside modal -->
+            <canvas id="confetti-canvas"></canvas>
+        </div>
+
+        <!-- Footer / RSVP Section -->
+        <footer class="wedding-footer">
+            <div class="footer-content fade-in-scroll">
+                <div class="footer-names">Amisha & Ayush</div>
+                <div class="footer-divider"><i class="fas fa-heart"></i></div>
+                <p class="footer-date">23rd June 2026</p>
+                <p class="footer-hashtag">#AMISHAWEDSAYUSH</p>
+                <div class="footer-blessing">
+                    <p>May your presence fill our celebration with joy and love.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
